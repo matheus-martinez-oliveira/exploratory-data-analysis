@@ -1,0 +1,43 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Download original UCI dataset
+        run: |
+          mkdir -p data
+          curl --fail --location --retry 3 'https://archive.ics.uci.edu/static/public/352/online+retail.zip' -o /tmp/retail.zip
+          unzip -j /tmp/retail.zip '*.xlsx' -d data
+      - name: Run analysis
+        run: python analysis.py "data/Online Retail.xlsx"
+      - name: Validate and report results
+        run: |
+          python - <<'PY'
+          import json, pandas as pd
+          from pathlib import Path
+          p = Path('outputs')
+          s = json.loads((p/'summary.json').read_text())
+          assert s['quality']['raw_rows'] == 541909
+          k = s['kpis']
+          assert k['gross_sales_gbp'] > 0 and k['orders'] > 0
+          m = pd.read_csv(p/'monthly_sales.csv')
+          assert abs(m.Revenue.sum()-k['gross_sales_gbp']) < .02
+          for n in ['monthly_sales','top_countries','top_product_codes']:
+              assert (p/(n+'.png')).stat().st_size > 0
+              print(n, (p/(n+'.csv')).read_text())
+          print(json.dumps(s))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retail-analysis
+          path: outputs/
