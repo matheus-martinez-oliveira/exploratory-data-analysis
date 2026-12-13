@@ -31,4 +31,25 @@ Gross sales include positive quantity and price lines with valid invoice/date, e
 
 ## Automated analysis
 
-The CI workflow downloads the original UCI workbook, runs unit tests, checks row count and revenue reconciliation, and uploads CSV, JSON and PNG outputs as the `retail-analysis` artifact. Results are pending verification.
+The CI workflow downloads the original UCI workbook, runs unit tests, checks row count and revenue reconciliation, and uploads CSV, JSON and PNG outputs as the `retail-analysis` artifact. The first run completed successfully: [verified execution and logs](https://github.com/matheusmartinez776/exploratory-data-analysis/actions/runs/49044804014). Both unit tests passed, the original workbook row count and monthly revenue reconciliation passed, and seven output files were uploaded.
+
+## Verified results
+
+| KPI | Value |
+| --- | ---: |
+| Gross eligible sales | GBP 10,666,684.54 |
+| Orders | 19,960 |
+| Known customers | 4,338 |
+| Average order value | GBP 534.40 |
+| Units | 5,588,376 |
+
+Of 541,909 original lines, 530,104 were eligible and 11,805 excluded. There were 5,268 exact duplicates, 135,080 missing customer IDs and 9,288 cancellation lines; these categories may overlap.
+
+### Business insights
+
+- November 2011 was the highest revenue month (GBP 1,509,496.33). September through November showed increasing sales. Investigate inventory and campaign planning ahead of this period; one annual cycle cannot establish recurring seasonality. December 2011 is incomplete.
+- The UK contributed GBP 9,025,222.08 (84.6% of gross eligible sales). Investigate the Netherlands, Ireland (EIRE) and Germany as potential diversification markets, considering costs and margins.
+- DOT, 22423 and 23843 led the stock-code ranking. Separate non-merchandise charges before making inventory decisions.
+- Missing customer IDs limit customer-level analysis. Improve identification completeness before segmentation.
+
+[Download the seven generated outputs, including three PNG charts](https://github.com/matheusmartinez776/exploratory-data-analysis/actions/runs/49044804014/artifacts/16645684679) (GitHub sign-in and artifact retention apply). Findings are based on the CSV and JSON values printed in the verified run logs; the PNG files were checked for existence and nonzero size by CI, not visually inspected.
