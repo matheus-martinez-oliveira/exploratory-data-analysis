@@ -1,5 +1,7 @@
 # E-Commerce Sales Exploratory Data Analysis
 
+[![CI](https://github.com/matheusmartinez776/exploratory-data-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/matheusmartinez776/exploratory-data-analysis/actions/workflows/ci.yml)
+
 An AI-assisted learning portfolio project exploring real online retail transactions with Python, Pandas, NumPy and Matplotlib.
 
 ## Business problem
@@ -26,3 +28,7 @@ Open the notebook from the repository root for an interactive walkthrough. Outpu
 
 Gross sales include positive quantity and price lines with valid invoice/date, excluding cancellation invoices. This is not net revenue or profit. Missing customer IDs remain in sales totals but are excluded from known customer counts. Exact duplicates are reported, not automatically removed because repeated lines may be legitimate. December 2011 is incomplete. Product codes may include non-merchandise charges. No causal claims or forecasts are made. Results must be generated from the actual workbook; synthetic tests do not establish business findings.
 
+
+## Automated analysis
+
+The CI workflow downloads the original UCI workbook, runs unit tests, checks row count and revenue reconciliation, and uploads CSV, JSON and PNG outputs as the `retail-analysis` artifact. Results are pending verification.
